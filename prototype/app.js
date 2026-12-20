@@ -158,7 +158,7 @@ for (const item of MEDIA_ITEMS) {
   const card = el('li');
   card.append(el('p', item.type + ' · ' + item.id, 'meta'), el('h3', item.name), el('p', item.contents));
   byId('catalog').append(card);
-  form.elements.item.add(new Option(item.name, item.id));
+  form.elements.namedItem('item').add(new Option(item.name, item.id));
 }
 
 const DEMO_DAY = '2026-12-24';

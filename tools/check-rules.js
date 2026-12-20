@@ -44,3 +44,21 @@ const csv = rules.csv(restored.events, { approved: 'Согласовано', iss
 assert.equal(csv.match(/"MF-001","SND-01"/g).length, 3);
 assert.ok(csv.includes('"Повреждение · ' + note + '"'));
 console.log('SND-01: 3 операции, описание с запятой сохранено в одном поле CSV');
+
+const next = rules.createRequest(state, {
+  item: 'SND-01', start: '2026-12-12', end: '2026-12-12'
+}, [{ id: 'SND-01' }]);
+rules.decide(state, next, 'approve');
+rules.issue(state, next, '2026-12-12');
+const later = rules.createRequest(state, {
+  item: 'SND-01', start: '2026-12-13', end: '2026-12-13'
+}, [{ id: 'SND-01' }]);
+rules.decide(state, later, 'approve');
+assert.throws(() => rules.issue(state, later, later.start), /MF-002/);
+rules.returnItem(state, next, next.end, 'ok');
+assert.equal(next.note, 'Исправен');
+rules.issue(state, later, later.start);
+assert.equal(later.status, 'issued');
+rules.returnItem(state, later, later.start, 'damaged', 'Сломан "вход"');
+assert.ok(rules.csv(state.events, { returned: 'Возвращено' }).includes('"Повреждение · Сломан ""вход"""'));
+console.log('SND-01: повторная выдача только после возврата, кавычки CSV экранированы');

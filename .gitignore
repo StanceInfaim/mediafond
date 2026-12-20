@@ -2,3 +2,6 @@
 .idea/
 __pycache__/
 *.pyc
+
+# Local repository backups
+/.git.backup*/
