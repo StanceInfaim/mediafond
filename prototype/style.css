@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #233047;
+  background: #f5f6fa;
+  --ink: #172541;
+  --accent: #274cce;
+  --border: #dce1ed;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.top, main { width: min(1050px, 100% - 2.5rem); margin-inline: auto; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding: 2rem 0 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+h1, h2, h3 { margin: 0; color: var(--ink); }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.05em; }
+h2 { font-size: 1.35rem; letter-spacing: -.025em; }
+h3 { font-size: 1rem; }
+p { margin: .4rem 0; }
+main { padding-block: 1.25rem 3rem; }
+button, select, input { font: inherit; }
+button, select, input { padding: .55rem .7rem; border: 1px solid #aeb9d1; border-radius: .45rem; }
+button { cursor: pointer; color: #17306b; background: white; font-weight: 600; }
+button:hover { border-color: var(--accent); }
+:focus-visible { outline: 3px solid #5b7df8; outline-offset: 3px; }
+.primary, [aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+.mode { display: flex; flex-wrap: wrap; gap: .35rem; }
+.catalog, .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .8rem; }
+.catalog { padding: 0; margin: .7rem 0 1.3rem; list-style: none; }
+.card, .catalog li { padding: 1rem; background: white; border: 1px solid var(--border); border-radius: .65rem; }
+.meta { color: #52617d; font-size: .88rem; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: .7rem; margin: .8rem 0; }
+label { display: grid; gap: .25rem; font-size: .9rem; font-weight: 600; }
+label > * { width: 100%; }
+.queue { margin-top: 1.35rem; }
+.section-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; margin-bottom: .65rem; }
+.status { font-weight: 650; color: #284377; }
+.feedback { min-height: 1.5rem; margin-top: 1rem; font-weight: 650; }
+.warning { padding: .7rem; border-radius: .5rem; color: #744416; background: #fff4d8; margin-bottom: .8rem; }
+[hidden] { display: none !important; }

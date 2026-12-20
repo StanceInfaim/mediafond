@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Медиафонд</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="rules.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div><h1>Медиафонд</h1><p>Оборудование студенческого медиацентра</p></div>
+    <div class="mode" aria-label="Режим демонстрации">
+      <button type="button" data-role="student" aria-pressed="true">Студент</button>
+      <button type="button" data-role="coordinator" aria-pressed="false">Координатор</button>
+    </div>
+  </header>
+  <main>
+    <p id="storage-warning" class="warning" hidden>Хранилище недоступно. Изменения действуют до обновления страницы.</p>
+    <section id="student-panel">
+      <h2>Комплекты</h2>
+      <ul class="catalog" id="catalog"></ul>
+      <form class="card" id="request-form">
+        <h2>Новая заявка</h2>
+        <div class="fields">
+          <label>Комплект<select name="item" required></select></label>
+          <label>Дата начала<input type="date" name="start" required></label>
+          <label>Дата окончания<input type="date" name="end" required></label>
+        </div>
+        <button class="primary">Подать заявку</button>
+      </form>
+    </section>
+    <section class="queue" aria-labelledby="queue-title">
+      <div class="section-title"><h2 id="queue-title">Мои заявки</h2></div>
+      <div class="cards" id="requests"></div>
+    </section>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
