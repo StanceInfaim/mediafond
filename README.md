@@ -19,9 +19,7 @@ GitHub по умолчанию показывает только открыты�
 | [7](https://github.com/StanceInfaim/mediafond/issues?q=is%3Aissue+milestone%3A%22%D0%A4%D0%B0%D0%B7%D0%B0+7+%C2%B7+%D0%A1%D0%BF%D1%80%D0%B8%D0%BD%D1%82+3+%C2%B7+%D0%92%D1%8B%D0%B4%D0%B0%D1%87%D0%B0+%D0%B8+%D0%B2%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%82%22+-label%3Aduplicate) | Спринт 3 · Выдача, возврат и журнал | [Обзор](https://github.com/StanceInfaim/mediafond/issues/40), [Проверка возврата](https://github.com/StanceInfaim/mediafond/issues/3) |
 | [8](https://github.com/StanceInfaim/mediafond/issues?q=is%3Aissue+milestone%3A%22%D0%A4%D0%B0%D0%B7%D0%B0+8+%C2%B7+%D0%A1%D0%BF%D1%80%D0%B8%D0%BD%D1%82+4+%C2%B7+%D0%9F%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B0%22+-label%3Aduplicate) | Спринт 4 · Сводка, CSV и передача | [Обзор](https://github.com/StanceInfaim/mediafond/issues/41), [Инструкция](https://github.com/StanceInfaim/mediafond/issues/35), [Приёмка](https://github.com/StanceInfaim/mediafond/issues/4) |
 
-[Журнал технической проверки](docs/verification.md) · [Критерии курса](docs/coverage.md) · [Протокол приёмки](docs/06-acceptance.md)
-
-[Подготовка к защите по ролям](docs/defense.md) · [Сводка по четырём спринтам](docs/04-backlog.md)
+[Сводка по четырём спринтам](docs/04-backlog.md) · [Журнал технической проверки](docs/verification.md) · [Протокол приёмки](docs/06-acceptance.md)
 
 ## Команда проекта
 
