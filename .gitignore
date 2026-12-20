@@ -5,3 +5,4 @@ __pycache__/
 
 # Local repository backups
 /.git.backup*/
+node_modules/

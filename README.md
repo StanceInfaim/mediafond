@@ -2,7 +2,7 @@
 
 Учебный проект по дисциплине «Управление проектами». Студент выбирает комплект медиаоборудования и запрашивает его на нужные даты. Координатор согласует заявку с учётом пересечений, регистрирует выдачу и возврат и выгружает журнал операций.
 
-[Сценарий демонстрации](docs/05-demo.md) · [Проверка критериев курса](docs/coverage.md) · [GitHub Issues](https://github.com/StanceInfaim/mediafond/issues)
+[Журнал проверки](docs/verification.md) · [Сценарий демонстрации](docs/05-demo.md) · [Проверка критериев курса](docs/coverage.md) · [GitHub Issues](https://github.com/StanceInfaim/mediafond/issues)
 
 ## Команда проекта
 
@@ -55,3 +55,15 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory prototype
 | `node tools/check-rules.js` | Проверка интервалов бронирования, возврата с повреждением и выгрузки CSV |
 | `python3 tools/plan.py` | Пересчёт PERT, графика работ и бюджета |
 | `python3 tools/evm.py` | Обновление отчёта по освоенному объёму и скорости команды |
+
+### Проверка интерфейса
+
+Запустите сервер по инструкции выше. Во втором терминале из корня проекта выполните команды ниже. Playwright нужен только для автоматической проверки. Тест использует отдельные временные профили.
+
+```bash
+npm install --no-save --package-lock=false playwright@1.60.0
+npx playwright install chromium firefox
+node tools/check-browser.js
+```
+
+При другом порте передайте адрес аргументом, например `node tools/check-browser.js http://127.0.0.1:8127`.
