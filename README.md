@@ -2,28 +2,33 @@
 
 Учебный проект по дисциплине «Управление проектами». Студент выбирает комплект медиаоборудования и запрашивает его на нужные даты. Координатор согласует заявку с учётом пересечений, регистрирует выдачу и возврат и выгружает журнал операций.
 
-| Участник | Предлагаемая роль |
-| --- | --- |
-| [@StanceInfaim](https://github.com/StanceInfaim) | Руководитель проекта, календарь и релиз |
-| [@hxnzy](https://github.com/hxnzy) | Прототип и демонстрационные данные |
-| [@s-windevil](https://github.com/s-windevil) | Бизнес-правила, оценки и трекер |
-| [@LainIwakura666](https://github.com/LainIwakura666) | Анализ, риски и проверка качества |
+[Сценарий демонстрации](docs/05-demo.md) · [Проверка критериев курса](docs/coverage.md) · [GitHub Issues](https://github.com/StanceInfaim/mediafond/issues)
 
-[Документы по участникам и проверка критериев](docs/coverage.md) · [План задач по спринтам](tracker/model-tasks.csv) · [Сводная оценка пакетов](docs/planning/estimates.md)
+## Команда и материалы
 
-Состав и роли приведены для планирования. Материалы за расчётный семестр используют учебный сценарий с условными датами, часами и решениями. Реальные записи команды ведутся в трекере. Фактические договорённости и приёмку подтверждают участники и куратор.
+20 декабря 2026 года команда согласовала распределение 24 пакетов работ и 35 задач. В планах участников собраны документы, задачи и критерии проверки по каждой зоне ответственности.
 
-- [Фаза 1. Концепция и вопросы для интервью](docs/01-concept.md)
-- Фаза 2. [Методология](docs/02-methodology.md), [устав](docs/02-charter.md), [заинтересованные стороны](docs/02-stakeholders.md)
-- [Фаза 2. Иерархическая структура работ](docs/02-wbs.md)
-- Фаза 3. [Базовый план и PERT](docs/03-baseline.md), [риски](docs/03-risks.md), [Гант](docs/planning/gantt.md)
-- Фаза 4. [Story map](docs/04-story-map.md), [бэклог и спринт 1](docs/04-backlog.md), [окружение](docs/04-environment.md)
-- [Фаза 5. Спринт 1](docs/iterations/01.md)
-- [Фаза 6. Спринт 2](docs/iterations/02.md)
-- [Фаза 7. Спринт 3](docs/iterations/03.md)
-- [Фаза 8. Спринт 4 и закрытие](docs/iterations/04.md)
-- Мониторинг. [Освоенный объём](docs/iterations/evm.md), [журнал изменений](docs/iterations/changes.md), [динамика рисков](docs/iterations/risk-log.md), [трекер](tracker/README.md)
-- Передача. [Запуск и демонстрация](docs/05-demo.md), [приёмка](docs/06-acceptance.md), [роль заказчика](docs/07-customer-role.md)
+| Участник и план | Зона ответственности | План, ч | Задачи на проверку |
+| --- | --- | ---: | --- |
+| [@StanceInfaim](tracker/StanceInfaim.md) | Устав, календарь, бюджет, бэклог и выпуск | 48 | [Демо](https://github.com/StanceInfaim/mediafond/issues/4), [трекер](https://github.com/StanceInfaim/mediafond/issues/5), [состав](https://github.com/StanceInfaim/mediafond/issues/6) |
+| [@hxnzy](tracker/hxnzy.md) | ИСР, окружение, каталог, выдача и возврат | 56 | [Интерфейс](https://github.com/StanceInfaim/mediafond/issues/1) |
+| [@s-windevil](tracker/s-windevil.md) | Методология, PERT, проверка пересечений и CSV | 50 | [Интервалы](https://github.com/StanceInfaim/mediafond/issues/2) |
+| [@LainIwakura666](tracker/LainIwakura666.md) | Заинтересованные стороны, риски, Story Map и качество | 46 | [Журнал операций](https://github.com/StanceInfaim/mediafond/issues/3) |
+
+## Материалы по фазам
+
+| Фаза | Результат | Документы |
+| --- | --- | --- |
+| 1 | Инициация | [Концепция и вопросы для интервью](docs/01-concept.md) |
+| 2 | Границы проекта | [Методология](docs/02-methodology.md), [устав](docs/02-charter.md), [стороны](docs/02-stakeholders.md), [ИСР](docs/02-wbs.md) |
+| 3 | Базовый план | [Оценки](docs/planning/estimates.md), [PERT](docs/03-baseline.md), [Гант](docs/planning/gantt.md), [риски](docs/03-risks.md) |
+| 4 | Подготовка | [Story Map](docs/04-story-map.md), [бэклог](docs/04-backlog.md), [окружение](docs/04-environment.md) |
+| 5 | Каталог и заявки | [Спринт 1](docs/iterations/01.md) |
+| 6 | Решения по заявкам | [Спринт 2](docs/iterations/02.md) |
+| 7 | Выдача и возврат | [Спринт 3](docs/iterations/03.md) |
+| 8 | Выгрузка и передача | [Спринт 4](docs/iterations/04.md), [приёмка](docs/06-acceptance.md), [роль заказчика](docs/07-customer-role.md) |
+
+Прогноз и итоги семестра рассчитаны на учебном сценарии. [План задач](tracker/model-tasks.csv), [освоенный объём](docs/iterations/evm.md), [изменения](docs/iterations/changes.md) и [динамика рисков](docs/iterations/risk-log.md) связаны по идентификаторам пакетов и историй. Фактические часы ведутся в [трекере](tracker/README.md).
 
 ## Запуск
 
@@ -32,3 +37,5 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory prototype
 ```
 
 Откройте `http://127.0.0.1:8000`. Переключатель ролей предназначен для локального демо. Для сквозного показа достаточно двух заявок на CAM-01 на один день.
+
+Для проверки бронирования, возврата и выгрузки без браузера выполните `node tools/check-rules.js`. Для пересчёта календаря и отчёта выполните `python3 tools/plan.py` и `python3 tools/evm.py`.
