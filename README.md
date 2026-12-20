@@ -15,3 +15,4 @@
 - Фаза 2. [Методология](docs/02-methodology.md), [устав](docs/02-charter.md), [заинтересованные стороны](docs/02-stakeholders.md)
 - [Фаза 2. Иерархическая структура работ](docs/02-wbs.md)
 - Фаза 3. [Базовый план и PERT](docs/03-baseline.md), [риски](docs/03-risks.md), [Гант](docs/planning/gantt.md)
+- Фаза 4. [Story map](docs/04-story-map.md), [бэклог и спринт 1](docs/04-backlog.md), [окружение](docs/04-environment.md)
