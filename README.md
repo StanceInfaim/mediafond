@@ -18,3 +18,4 @@
 - Фаза 4. [Story map](docs/04-story-map.md), [бэклог и спринт 1](docs/04-backlog.md), [окружение](docs/04-environment.md)
 - [Фаза 5. Спринт 1](docs/iterations/01.md)
 - [Фаза 6. Спринт 2](docs/iterations/02.md)
+- [Фаза 7. Спринт 3](docs/iterations/03.md)

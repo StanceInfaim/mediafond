@@ -1,8 +1,9 @@
 const KEY = 'mediafond.v1';
-const STATUS = { pending: 'На рассмотрении', approved: 'Согласовано', rejected: 'Отклонено' };
+const STATUS = { pending: 'На рассмотрении', approved: 'Согласовано', rejected: 'Отклонено', issued: 'Выдано', returned: 'Возвращено' };
 let role = 'student';
 const byId = id => document.getElementById(id);
 const form = byId('request-form');
+const filter = byId('status-filter');
 
 function freshState() {
   return { next: 1, requests: [] };
@@ -30,6 +31,7 @@ function persist() {
 }
 
 const state = read();
+MediaRules.ensureEvents(state);
 const formatDay = day => day.split('-').reverse().join('.');
 const itemName = id => MEDIA_ITEMS.find(item => item.id === id)?.name ?? id;
 
@@ -58,6 +60,35 @@ function button(label, handler) {
   return control;
 }
 
+function field(label, control) {
+  const wrapper = el('label', label);
+  wrapper.append(control);
+  return wrapper;
+}
+
+function assetActions(request) {
+  const actions = el('div', '', 'actions');
+  const day = el('input');
+  day.type = 'date';
+  day.value = request.status === 'approved' ? request.start : request.issueDay;
+  if (request.status === 'approved') {
+    actions.append(field('Дата выдачи', day),
+      button('Выдать', () => applyAction(
+        () => MediaRules.issue(state, request, day.value), 'Выдача зарегистрирована.')));
+    return actions;
+  }
+  const condition = el('select');
+  condition.add(new Option('Исправен', 'ok'));
+  condition.add(new Option('Повреждён', 'damaged'));
+  const note = el('input');
+  note.maxLength = 200;
+  actions.append(field('Дата возврата', day), field('Состояние', condition),
+    field('Пояснение к состоянию', note),
+    button('Принять возврат', () => applyAction(
+      () => MediaRules.returnItem(state, request, day.value, condition.value, note.value), 'Возврат зарегистрирован.')));
+  return actions;
+}
+
 function requestCard(request) {
   const article = el('article', '', 'card');
   article.append(el('h3', itemName(request.item)),
@@ -78,6 +109,9 @@ function requestCard(request) {
         () => MediaRules.decide(state, request, 'reject', note.value), 'Заявка отклонена.')));
     article.append(actions);
   }
+  if (role === 'coordinator' && ['approved', 'issued'].includes(request.status)) {
+    article.append(assetActions(request));
+  }
   return article;
 }
 
@@ -88,8 +122,27 @@ function render() {
   for (const button of document.querySelectorAll('[data-role]')) {
     button.setAttribute('aria-pressed', String(role === button.dataset.role));
   }
-  const cards = [...state.requests].reverse().map(requestCard);
+  byId('filter-panel').hidden = student;
+  byId('journal').hidden = student;
+  const visible = student || !filter.value ? state.requests : state.requests.filter(item => item.status === filter.value);
+  const cards = [...visible].reverse().map(requestCard);
+  if (!cards.length && !student && filter.value) {
+    const empty = el('div');
+    empty.append(el('p', 'Заявок с таким статусом пока нет.'), button('Сбросить фильтр', () => {
+      filter.value = '';
+      render();
+    }));
+    cards.push(empty);
+  }
   byId('requests').replaceChildren(...(cards.length ? cards : [el('p', 'Заявок пока нет.')]));
+  const events = [...state.events].reverse().map(event => {
+    const item = el('li');
+    item.append(el('strong', STATUS[event.action]),
+      el('p', formatDay(event.day) + ' · ' + event.request + ' · ' + event.item, 'meta'));
+    if (event.note) item.append(el('p', event.note));
+    return item;
+  });
+  byId('event-list').replaceChildren(...(events.length ? events : [el('li', 'Операций пока нет.')]));
 }
 
 for (const item of MEDIA_ITEMS) {
@@ -121,5 +174,9 @@ for (const button of document.querySelectorAll('[data-role]')) {
     render();
   });
 }
+
+filter.add(new Option('Все статусы', ''));
+for (const [status, label] of Object.entries(STATUS)) filter.add(new Option(label, status));
+filter.addEventListener('change', render);
 
 render();

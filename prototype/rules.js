@@ -37,9 +37,49 @@ const MediaRules = (() => {
       throw new Error('Неизвестное действие.');
     }
     request.decisionAt = new Date().toISOString();
+    record(state, request, request.status, request.decisionAt.slice(0, 10), request.note, request.decisionAt);
   }
 
-  return { createRequest, validDate, overlaps, decide };
+  function record(state, request, action, day, note = '', timestamp = new Date().toISOString()) {
+    state.events ??= [];
+    state.events.push({ request: request.id, item: request.item, action, day, note, timestamp });
+  }
+
+  function ensureEvents(state) {
+    if (Array.isArray(state.events)) return;
+    state.events = [];
+    const decisions = state.requests.filter(request => request.decisionAt)
+      .sort((a, b) => a.decisionAt.localeCompare(b.decisionAt));
+    for (const request of decisions) {
+      record(state, request, request.status, request.decisionAt.slice(0, 10), request.note, request.decisionAt);
+    }
+  }
+
+  function issue(state, request, day) {
+    if (request.status !== 'approved') throw new Error('Сначала согласуйте заявку.');
+    if (!validDate(day) || day < request.start || day > request.end) {
+      throw new Error('Выдача возможна только в согласованном окне.');
+    }
+    const outstanding = state.requests.find(other => other.item === request.item && other.status === 'issued');
+    if (outstanding) throw new Error('Комплект ещё не возвращён по ' + outstanding.id + '.');
+    request.status = 'issued';
+    request.issueDay = day;
+    record(state, request, 'issued', day);
+  }
+
+  function returnItem(state, request, day, condition, note = '') {
+    if (request.status !== 'issued') throw new Error('Сначала оформите выдачу.');
+    if (!validDate(day) || day < request.issueDay) throw new Error('Дата возврата раньше выдачи или некорректна.');
+    if (!['ok', 'damaged'].includes(condition)) throw new Error('Укажите состояние комплекта.');
+    const details = note.trim();
+    if (condition === 'damaged' && !details) throw new Error('Опишите повреждение.');
+    const description = condition === 'damaged' ? 'Повреждение' : 'Исправен';
+    request.status = 'returned';
+    request.note = details ? description + ' · ' + details : description;
+    record(state, request, 'returned', day, request.note);
+  }
+
+  return { createRequest, validDate, overlaps, decide, ensureEvents, issue, returnItem };
 })();
 
 if (typeof module !== 'undefined') module.exports = MediaRules;

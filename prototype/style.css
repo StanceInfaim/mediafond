@@ -47,3 +47,5 @@ label > * { width: 100%; }
 [hidden] { display: none !important; }
 .actions { display: grid; justify-items: start; gap: .55rem; margin-top: .8rem; }
 .actions label { width: 100%; }
+.journal-list { list-style: none; padding: 0; border-top: 1px solid var(--border); }
+.journal-list li { padding: .6rem 0; border-bottom: 1px solid var(--border); }

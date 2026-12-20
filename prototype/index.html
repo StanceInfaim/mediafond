@@ -33,10 +33,16 @@
       </form>
     </section>
     <section class="queue" aria-labelledby="queue-title">
-      <div class="section-title"><h2 id="queue-title">Мои заявки</h2></div>
+      <div class="section-title"><h2 id="queue-title">Мои заявки</h2>
+        <label id="filter-panel" hidden>Статус<select id="status-filter"></select></label>
+      </div>
       <div class="cards" id="requests"></div>
     </section>
-    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    <section class="queue" id="journal" aria-labelledby="journal-title" hidden>
+      <h2 id="journal-title">Журнал операций</h2>
+      <ul class="journal-list" id="event-list"></ul>
+    </section>
+    <p class="feedback"  id="feedback" role="status" aria-live="polite"></p>
   </main>
 </body>
 </html>
