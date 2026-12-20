@@ -127,14 +127,16 @@ def write_outputs(packages, edges, early, late, critical, calendar):
     for p in packages:
         wid = p["id"]
         a, z = wid + "A", wid + "Z"
-        free = min(early[n] - lag for n, lag in successors[z].items()) - early[a] - p["days"]
+        # AoA float ends at the arc's own event, before any dummy arcs.
+        free = early[z] - early[a] - p["days"]
+        successor_gap = min(early[n] - lag for n, lag in successors[z].items()) - early[z]
         independent = max(0, free - (late[a] - early[a]))
         result.append([wid, p["phase"], p["owner"], p["hours"], p["cost"], p["days"], round(p["variance"], 5),
                        early[a], early[z], late[z] - p["days"], late[z], late[z] - early[z], free,
-                       independent, p["predecessors"]])
+                       independent, p["predecessors"], successor_gap])
     save_csv("pert-work.csv", ["id", "phase", "owner", "hours", "rub", "duration_days", "variance",
                               "ES", "EF", "LS", "LF", "total_float", "free_float", "independent_float",
-                              "predecessors"], result)
+                              "predecessors", "successor_gap_days"], result)
     save_csv("calendar.csv", ["id", "phase", "owner", "start_day", "finish_boundary", "first_date", "last_date", "shift"],
              ((p["id"], p["phase"], p["owner"], a, z, workday(int(a)), workday(int(z - 0.00001)),
                a - early[p["id"] + "A"])
@@ -154,6 +156,8 @@ def write_outputs(packages, edges, early, late, critical, calendar):
     gantt = ["# Календарная диаграмма Ганта", "",
              "Дата в CSV — последний день работы включительно. В Mermaid правая граница отрезка исключительная.",
              "Веха стоит на последнем рабочем дне фазы.", "",
+             "Ниже — исходный план B1. В [уточнённом расписании спринта 3](../iterations/03.md#порядок-работ) "
+             "сквозной тест W22 проводится после завершения W21.", "",
              "```mermaid", "gantt", "    dateFormat YYYY-MM-DD", "    axisFormat %d.%m", "    excludes weekends"]
     for phase in range(1, 9):
         gantt.append(f"    section Фаза {phase}")
