@@ -6,14 +6,14 @@
 
 ## Команда проекта
 
-Базовый план B1 включает 24 пакета работ и 35 задач общей трудоёмкостью 200 человеко-часов. Ссылки на участников ведут к их планам и критериям проверки.
+В [плане B1](docs/planning/baseline.md) 24 пакета работ, 35 задач и 200 человеко-часов. По ссылкам в таблице открываются задачи каждого участника.
 
-| Участник и план | Зона ответственности | План, ч | Задачи на проверку |
+| Участник | Зона ответственности | План, ч | Задачи |
 | --- | --- | ---: | --- |
-| [@StanceInfaim](tracker/StanceInfaim.md) | Устав, календарь, бюджет, бэклог и выпуск | 48 | [Демо](https://github.com/StanceInfaim/mediafond/issues/4), [трекер](https://github.com/StanceInfaim/mediafond/issues/5), [состав](https://github.com/StanceInfaim/mediafond/issues/6) |
-| [@hxnzy](tracker/hxnzy.md) | ИСР, окружение, каталог, выдача и возврат | 56 | [Интерфейс](https://github.com/StanceInfaim/mediafond/issues/1) |
-| [@s-windevil](tracker/s-windevil.md) | Методология, PERT, проверка пересечений и CSV | 50 | [Интервалы](https://github.com/StanceInfaim/mediafond/issues/2) |
-| [@LainIwakura666](tracker/LainIwakura666.md) | Заинтересованные стороны, риски, Story Map и качество | 46 | [Журнал операций](https://github.com/StanceInfaim/mediafond/issues/3) |
+| Леонид Будюкин | Устав, бюджет, календарь и выпуск | 48 | [@StanceInfaim · 8](https://github.com/StanceInfaim/mediafond/issues?q=is%3Aissue+assignee%3AStanceInfaim) |
+| Артем Дмитриев | ИСР, окружение, трекер и интерфейс | 56 | [@hxnzy · 9](https://github.com/StanceInfaim/mediafond/issues?q=is%3Aissue+assignee%3Ahxnzy) |
+| Илья Мартьянов | Методология, PERT, бронирование и CSV | 50 | [@s-windevil · 9](https://github.com/StanceInfaim/mediafond/issues?q=is%3Aissue+assignee%3As-windevil) |
+| Ярослав Янышев | Риски, Story Map и проверка качества | 46 | [@LainIwakura666 · 9](https://github.com/StanceInfaim/mediafond/issues?q=is%3Aissue+assignee%3ALainIwakura666) |
 
 ## Материалы по фазам
 
@@ -28,11 +28,15 @@
 | 7 | Выдача и возврат | [Спринт 3](docs/iterations/03.md) |
 | 8 | Выгрузка и передача | [Спринт 4](docs/iterations/04.md), [приёмка](docs/06-acceptance.md), [роль заказчика](docs/07-customer-role.md) |
 
-## Контроль проекта
+## Работа с задачами
 
-[Базовый план](docs/planning/baseline.md) задаёт сроки и бюджет. [План задач](tracker/model-tasks.csv) связывает работу участников с пакетами ИСР и пользовательскими историями.
+В [GitHub Issues](https://github.com/StanceInfaim/mediafond/issues) выберите задачу по исполнителю или [фазе](https://github.com/StanceInfaim/mediafond/milestones). В карточке указаны плановые часы, материал и критерий готовности.
 
-Расчёты [освоенного объёма](docs/iterations/evm.md), [журнал изменений](docs/iterations/changes.md) и [динамика рисков](docs/iterations/risk-log.md) отражают учебный сценарий четырёх спринтов. Для фактического учёта предусмотрены [трекер](tracker/README.md) и [журнал часов](tracker/live-hours.csv).
+1. При начале работы смените метку `status:todo` на `status:doing`. Лимит — одна активная задача на участника.
+2. Запишите в комментарии дату, фактическое время, результат и ссылку на документ, коммит или проверку. Передайте задачу на проверку с меткой `status:done`.
+3. Проверяющий фиксирует решение. При приёмке он ставит `status:accepted` и закрывает задачу. При замечаниях возвращает её в работу.
+
+[План задач](docs/planning/tasks.csv) связывает карточки с пакетами ИСР. [Освоенный объём](docs/iterations/evm.md), [изменения](docs/iterations/changes.md) и [динамика рисков](docs/iterations/risk-log.md) рассчитаны по учебному сценарию. Фактическое время команда фиксирует в комментариях к задачам.
 
 ## Запуск прототипа
 

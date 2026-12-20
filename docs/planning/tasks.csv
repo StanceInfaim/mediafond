@@ -1,5 +1,5 @@
-task,package,story,planned_sprint,model_owner,task_name,github,plan_hours
-T01a,W01,,0,LB,Зафиксировать легенду роли и поток,StanceInfaim,8
+task,package,story,planned_sprint,owner,task_name,github,plan_hours
+T01a,W01,,0,LB,Описать роли и путь заявки в концепции,StanceInfaim,8
 T02a,W02,,0,AD,Сформулировать вопросы и границы,hxnzy,6
 T03a,W03,,0,IM,Оценить модели и выбрать подход,s-windevil,8
 T04a,W04,,0,LB,Описать цели поставки и приёмку,StanceInfaim,8
@@ -18,7 +18,7 @@ T15b,W15,US01,1,AD,Собрать карточки и связь с выборо
 T16a,W16,US02,1,IM,Создать форму и проверить диапазон дат,s-windevil,3
 T16b,W16,US02,1,IM,Реализовать локальное сохранение,s-windevil,4
 T16c,W16,US03,1,IM,Показать карточки заявок в двух режимах,s-windevil,3
-T17a,W17,PM01,1,YY,Пройти два позитивных и негативный сценарий,LainIwakura666,4
+T17a,W17,PM01,1,YY,Проверить два допустимых диапазона и один ошибочный,LainIwakura666,4
 T17b,W17,PM01,1,YY,Зафиксировать статус и план следующего спринта,LainIwakura666,2
 T18a,W18,US04,2,IM,Согласование и отклонение с причиной,s-windevil,6
 T18b,W18,US05,2,IM,Проверить пересечение и соседние окна,s-windevil,6

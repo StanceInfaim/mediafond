@@ -1,4 +1,4 @@
-// Проверки бизнес-правил из LIVE-02 и LIVE-03. Запуск из корня: node tools/check-rules.js
+// Проверки бизнес-правил из T18b и T22b. Запуск из корня: node tools/check-rules.js
 const assert = require('node:assert/strict');
 const rules = require('../prototype/rules.js');
 

@@ -2,14 +2,14 @@
 
 ## Ответственность за документы
 
-В личных планах указаны пакеты ИСР, задачи, часы и критерии проверки. Владелец пакета координирует подготовку и проверку результата. На защите каждый участник должен уметь объяснить любой документ.
+В задачах GitHub указаны пакеты ИСР, плановые часы и критерии проверки. Владелец пакета координирует подготовку и проверку результата. На защите каждый участник должен уметь объяснить любой документ.
 
-| План участника | Документы и материалы для проверки | Вопрос на защите |
+| Задачи участника | Документы и материалы для проверки | Вопрос на защите |
 | --- | --- | --- |
-| [@StanceInfaim](../tracker/StanceInfaim.md) | [Концепция](01-concept.md), [устав](02-charter.md), [бюджет](planning/baseline.md), [календарь](planning/calendar.csv), [бэклог](04-backlog.md), [закрытие](iterations/04.md) | Почему при SV = 0 в финале всё ещё есть перерасход? |
-| [@hxnzy](../tracker/hxnzy.md) | [Вопросы интервью](01-concept.md), [ИСР](02-wbs.md), [окружение](04-environment.md), [трекер](../tracker/README.md), [демо](05-demo.md) | Что происходит с уже выданным комплектом, если открывается следующее окно? |
-| [@s-windevil](../tracker/s-windevil.md) | [Методология](02-methodology.md), [оценки](planning/estimates.md), [расчёт PERT](03-baseline.md), [правила согласования и CSV](../prototype/rules.js) | Откуда берутся 91% и какие допущения ограничивают этот прогноз? |
-| [@LainIwakura666](../tracker/LainIwakura666.md) | [Заинтересованные стороны](02-stakeholders.md), [риски](03-risks.md), [карта историй](04-story-map.md), [контроль рисков](iterations/risk-log.md), [приёмка](06-acceptance.md) | Как связаны R11, CR-01, US06 и стоимость W19? |
+| [@StanceInfaim](https://github.com/StanceInfaim/mediafond/issues?q=is%3Aissue+assignee%3AStanceInfaim) | [Концепция](01-concept.md), [устав](02-charter.md), [бюджет](planning/baseline.md), [календарь](planning/calendar.csv), [бэклог](04-backlog.md), [закрытие](iterations/04.md) | Почему при SV = 0 в финале всё ещё есть перерасход? |
+| [@hxnzy](https://github.com/StanceInfaim/mediafond/issues?q=is%3Aissue+assignee%3Ahxnzy) | [Вопросы интервью](01-concept.md), [ИСР](02-wbs.md), [окружение](04-environment.md), [трекер](https://github.com/StanceInfaim/mediafond/issues), [демо](05-demo.md) | Что происходит с уже выданным комплектом, если открывается следующее окно? |
+| [@s-windevil](https://github.com/StanceInfaim/mediafond/issues?q=is%3Aissue+assignee%3As-windevil) | [Методология](02-methodology.md), [оценки](planning/estimates.md), [расчёт PERT](03-baseline.md), [правила согласования и CSV](../prototype/rules.js) | Откуда берутся 91% и какие допущения ограничивают этот прогноз? |
+| [@LainIwakura666](https://github.com/StanceInfaim/mediafond/issues?q=is%3Aissue+assignee%3ALainIwakura666) | [Заинтересованные стороны](02-stakeholders.md), [риски](03-risks.md), [карта историй](04-story-map.md), [контроль рисков](iterations/risk-log.md), [приёмка](06-acceptance.md) | Как связаны R11, CR-01, US06 и стоимость W19? |
 
 ## Проверка по шкале курса
 
@@ -34,7 +34,7 @@
 | 5–8 | Риски и изменения | 2 | Модельные [события](iterations/risk-log.md) и [запросы](iterations/changes.md) |
 | 5–8 | Отчёт и расчёты | 2 | [EVM и velocity](iterations/evm.md) рассчитаны на учебных данных |
 | 5–8 | Планирование | 1 | Следующие планы в отчётах [1](iterations/01.md), [2](iterations/02.md), [3](iterations/03.md). [Итоги](iterations/04.md) |
-| 2–4, 5–8 | Трекер | 2, 1 | [Локальные задачи](../tracker/README.md) готовы. [GitHub Issues](https://github.com/StanceInfaim/mediafond/issues) настроены. Осталось подтвердить доступ преподавателя и внести фактические часы |
+| 2–4, 5–8 | Трекер | 2, 1 | [GitHub Issues](https://github.com/StanceInfaim/mediafond/issues) настроены. Осталось подтвердить доступ преподавателя и внести фактические часы |
 
 ## Условия сдачи
 
