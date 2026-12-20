@@ -124,6 +124,15 @@ function render() {
   }
   byId('filter-panel').hidden = student;
   byId('journal').hidden = student;
+  byId('summary-panel').hidden = student;
+  const counts = Object.fromEntries(Object.keys(STATUS).map(key => [key, 0]));
+  for (const request of state.requests) counts[request.status] += 1;
+  byId('summary').replaceChildren(...Object.entries(STATUS).map(([key, title]) => {
+    const card = el('div', '', 'card');
+    card.append(el('dt', title), el('dd', String(counts[key])));
+    return card;
+  }));
+  byId('export').disabled = state.events.length === 0;
   const visible = student || !filter.value ? state.requests : state.requests.filter(item => item.status === filter.value);
   const cards = [...visible].reverse().map(requestCard);
   if (!cards.length && !student && filter.value) {
@@ -178,5 +187,16 @@ for (const button of document.querySelectorAll('[data-role]')) {
 filter.add(new Option('Все статусы', ''));
 for (const [status, label] of Object.entries(STATUS)) filter.add(new Option(label, status));
 filter.addEventListener('change', render);
+byId('export').addEventListener('click', () => {
+  const csv = MediaRules.csv(state.events, STATUS);
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const link = el('a');
+  link.href = url;
+  link.download = 'mediafond-operations.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
 
 render();

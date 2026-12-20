@@ -19,3 +19,14 @@
 - [Фаза 5. Спринт 1](docs/iterations/01.md)
 - [Фаза 6. Спринт 2](docs/iterations/02.md)
 - [Фаза 7. Спринт 3](docs/iterations/03.md)
+- [Фаза 8. Спринт 4 и закрытие](docs/iterations/04.md)
+- Мониторинг. [Освоенный объём](docs/iterations/evm.md), [журнал изменений](docs/iterations/changes.md), [динамика рисков](docs/iterations/risk-log.md), [трекер](tracker/README.md)
+- Передача. [Запуск и демонстрация](docs/05-demo.md), [приёмка](docs/06-acceptance.md), [роль заказчика](docs/07-customer-role.md)
+
+## Запуск
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 --directory prototype
+```
+
+Откройте `http://127.0.0.1:8000`. Переключатель ролей предназначен для локального демо. Для сквозного показа достаточно двух заявок на CAM-01 на один день.

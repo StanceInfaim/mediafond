@@ -79,7 +79,19 @@ const MediaRules = (() => {
     record(state, request, 'returned', day, request.note);
   }
 
-  return { createRequest, validDate, overlaps, decide, ensureEvents, issue, returnItem };
+  function csv(events, statusNames) {
+    const quote = value => {
+      const text = String(value ?? '');
+      const safe = /^[\s]*[=+@-]/.test(text) ? "'" + text : text;
+      return '"' + safe.replaceAll('"', '""') + '"';
+    };
+    const headings = ['Заявка', 'Код комплекта', 'Операция', 'Дата операции', 'Отметка UTC', 'Пояснение'];
+    const rows = events.map(event => [event.request, event.item, statusNames[event.action],
+      event.day, event.timestamp, event.note]);
+    return '\uFEFF' + [headings, ...rows].map(row => row.map(quote).join(',')).join('\r\n') + '\r\n';
+  }
+
+  return { createRequest, validDate, overlaps, decide, ensureEvents, issue, returnItem, csv };
 })();
 
 if (typeof module !== 'undefined') module.exports = MediaRules;

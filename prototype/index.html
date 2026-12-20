@@ -32,6 +32,10 @@
         <button class="primary">Подать заявку</button>
       </form>
     </section>
+    <section class="queue" id="summary-panel" aria-labelledby="summary-title" hidden>
+      <h2 id="summary-title">Сводка заявок</h2>
+      <dl class="summary" id="summary"></dl>
+    </section>
     <section class="queue" aria-labelledby="queue-title">
       <div class="section-title"><h2 id="queue-title">Мои заявки</h2>
         <label id="filter-panel" hidden>Статус<select id="status-filter"></select></label>
@@ -39,10 +43,13 @@
       <div class="cards" id="requests"></div>
     </section>
     <section class="queue" id="journal" aria-labelledby="journal-title" hidden>
-      <h2 id="journal-title">Журнал операций</h2>
+      <div class="section-title">
+        <h2 id="journal-title">Журнал операций</h2>
+        <button type="button" id="export">Скачать CSV</button>
+      </div>
       <ul class="journal-list" id="event-list"></ul>
     </section>
-    <p class="feedback"  id="feedback" role="status" aria-live="polite"></p>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
   </main>
 </body>
 </html>

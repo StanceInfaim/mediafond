@@ -49,3 +49,7 @@ label > * { width: 100%; }
 .actions label { width: 100%; }
 .journal-list { list-style: none; padding: 0; border-top: 1px solid var(--border); }
 .journal-list li { padding: .6rem 0; border-bottom: 1px solid var(--border); }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: .55rem; margin: .65rem 0 0; }
+.summary dt { color: #52617d; font-size: .85rem; }
+.summary dd { margin: .25rem 0 0; font-size: 1.4rem; font-weight: 700; }
+button:disabled { cursor: default; opacity: .55; }
