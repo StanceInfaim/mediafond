@@ -17,3 +17,4 @@
 - Фаза 3. [Базовый план и PERT](docs/03-baseline.md), [риски](docs/03-risks.md), [Гант](docs/planning/gantt.md)
 - Фаза 4. [Story map](docs/04-story-map.md), [бэклог и спринт 1](docs/04-backlog.md), [окружение](docs/04-environment.md)
 - [Фаза 5. Спринт 1](docs/iterations/01.md)
+- [Фаза 6. Спринт 2](docs/iterations/02.md)

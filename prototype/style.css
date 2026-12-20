@@ -45,3 +45,5 @@ label > * { width: 100%; }
 .feedback { min-height: 1.5rem; margin-top: 1rem; font-weight: 650; }
 .warning { padding: .7rem; border-radius: .5rem; color: #744416; background: #fff4d8; margin-bottom: .8rem; }
 [hidden] { display: none !important; }
+.actions { display: grid; justify-items: start; gap: .55rem; margin-top: .8rem; }
+.actions label { width: 100%; }

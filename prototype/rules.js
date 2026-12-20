@@ -17,7 +17,29 @@ const MediaRules = (() => {
     return request;
   }
 
-  return { createRequest, validDate };
+  function overlaps(a, b) {
+    return a.start <= b.end && b.start <= a.end;
+  }
+
+  function decide(state, request, action, note = '') {
+    if (request.status !== 'pending') throw new Error('По заявке уже принято решение.');
+    if (action === 'approve') {
+      const conflict = state.requests.find(other => other.id !== request.id && other.item === request.item
+        && ['approved', 'issued'].includes(other.status) && overlaps(other, request));
+      if (conflict) throw new Error('Окно пересекается с заявкой ' + conflict.id + '.');
+      request.status = 'approved';
+    } else if (action === 'reject') {
+      const reason = note.trim();
+      if (!reason) throw new Error('Укажите причину отклонения.');
+      request.status = 'rejected';
+      request.note = reason;
+    } else {
+      throw new Error('Неизвестное действие.');
+    }
+    request.decisionAt = new Date().toISOString();
+  }
+
+  return { createRequest, validDate, overlaps, decide };
 })();
 
 if (typeof module !== 'undefined') module.exports = MediaRules;

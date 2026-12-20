@@ -1,5 +1,5 @@
 const KEY = 'mediafond.v1';
-const STATUS = { pending: 'На рассмотрении' };
+const STATUS = { pending: 'На рассмотрении', approved: 'Согласовано', rejected: 'Отклонено' };
 let role = 'student';
 const byId = id => document.getElementById(id);
 const form = byId('request-form');
@@ -40,11 +40,44 @@ function el(tag, value, className) {
   return node;
 }
 
+function applyAction(action, message) {
+  try {
+    action();
+    persist();
+    render();
+    byId('feedback').textContent = message;
+  } catch (error) {
+    byId('feedback').textContent = error.message;
+  }
+}
+
+function button(label, handler) {
+  const control = el('button', label);
+  control.type = 'button';
+  control.addEventListener('click', handler);
+  return control;
+}
+
 function requestCard(request) {
   const article = el('article', '', 'card');
   article.append(el('h3', itemName(request.item)),
     el('p', request.id + ' · ' + formatDay(request.start) + ' – ' + formatDay(request.end), 'meta'),
     el('p', STATUS[request.status], 'status'));
+  if (request.note) article.append(el('p', request.note));
+  if (role === 'coordinator' && request.status === 'pending') {
+    const actions = el('div', '', 'actions');
+    const note = el('input');
+    note.maxLength = 200;
+    const label = el('label', 'Причина отклонения');
+    label.append(note);
+    actions.append(
+      button('Согласовать', () => applyAction(
+        () => MediaRules.decide(state, request, 'approve'), 'Заявка согласована.')),
+      label,
+      button('Отклонить', () => applyAction(
+        () => MediaRules.decide(state, request, 'reject', note.value), 'Заявка отклонена.')));
+    article.append(actions);
+  }
   return article;
 }
 
