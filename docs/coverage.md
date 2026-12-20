@@ -34,7 +34,7 @@
 | 5–8 | Риски и изменения | 2 | Модельные [события](iterations/risk-log.md) и [запросы](iterations/changes.md) |
 | 5–8 | Отчёт и расчёты | 2 | [EVM и velocity](iterations/evm.md) рассчитаны на учебных данных |
 | 5–8 | Планирование | 1 | Следующие планы в отчётах [1](iterations/01.md), [2](iterations/02.md), [3](iterations/03.md). [Итоги](iterations/04.md) |
-| 2–4, 5–8 | Трекер | 2, 1 | [Локальные задачи](../tracker/README.md) готовы. Нужны общий доступ и фактические часы |
+| 2–4, 5–8 | Трекер | 2, 1 | [Локальные задачи](../tracker/README.md) готовы. [GitHub Issues](https://github.com/StanceInfaim/mediafond/issues) настроены. Осталось подтвердить доступ преподавателя и внести фактические часы |
 
 ## Условия сдачи
 
