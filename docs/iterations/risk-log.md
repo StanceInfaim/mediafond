@@ -13,3 +13,16 @@
 | Спринт 4 | R01, R02 | Для реального курса состав и окна остаются неподтверждёнными | Передать преподавателю и назначенному заказчику на сверку | 3×5 и 4×4 без смены | До подачи |
 
 R03 и R11 сработали в модели. R05, R10 и R07 проверялись профилактически. Для актуализации фактического реестра владелец прикладывает свидетельство и указывает дату и решение.
+
+## Фактический учёт времени
+
+На 20 декабря 2026 года в комментариях исполнителей найдены три записи с датой и временем по одному часу. В остальных 32 плановых задачах длительность работы не указана. Отсутствие записи не означает нулевые затраты. Модельный [журнал часов](hours.csv) используется только для учебного расчёта EVM.
+
+| Исполнитель | Есть запись | Требуется уточнить |
+| --- | --- | --- |
+| StanceInfaim | — | [#4](https://github.com/StanceInfaim/mediafond/issues/4), [#6](https://github.com/StanceInfaim/mediafond/issues/6), [#9](https://github.com/StanceInfaim/mediafond/issues/9), [#14](https://github.com/StanceInfaim/mediafond/issues/14), [#17](https://github.com/StanceInfaim/mediafond/issues/17), [#26](https://github.com/StanceInfaim/mediafond/issues/26), [#27](https://github.com/StanceInfaim/mediafond/issues/27), [#35](https://github.com/StanceInfaim/mediafond/issues/35) |
+| hxnzy | — | [#1](https://github.com/StanceInfaim/mediafond/issues/1), [#5](https://github.com/StanceInfaim/mediafond/issues/5), [#7](https://github.com/StanceInfaim/mediafond/issues/7), [#11](https://github.com/StanceInfaim/mediafond/issues/11), [#12](https://github.com/StanceInfaim/mediafond/issues/12), [#18](https://github.com/StanceInfaim/mediafond/issues/18), [#19](https://github.com/StanceInfaim/mediafond/issues/19), [#30](https://github.com/StanceInfaim/mediafond/issues/30), [#31](https://github.com/StanceInfaim/mediafond/issues/31) |
+| s-windevil | — | [#2](https://github.com/StanceInfaim/mediafond/issues/2), [#8](https://github.com/StanceInfaim/mediafond/issues/8), [#13](https://github.com/StanceInfaim/mediafond/issues/13), [#20](https://github.com/StanceInfaim/mediafond/issues/20), [#21](https://github.com/StanceInfaim/mediafond/issues/21), [#22](https://github.com/StanceInfaim/mediafond/issues/22), [#25](https://github.com/StanceInfaim/mediafond/issues/25), [#33](https://github.com/StanceInfaim/mediafond/issues/33), [#34](https://github.com/StanceInfaim/mediafond/issues/34) |
+| LainIwakura666 | [#10](https://github.com/StanceInfaim/mediafond/issues/10#issuecomment-7891438488), [#15](https://github.com/StanceInfaim/mediafond/issues/15#issuecomment-7891539191), [#16](https://github.com/StanceInfaim/mediafond/issues/16#issuecomment-7891567839) | [#3](https://github.com/StanceInfaim/mediafond/issues/3), [#23](https://github.com/StanceInfaim/mediafond/issues/23), [#24](https://github.com/StanceInfaim/mediafond/issues/24), [#28](https://github.com/StanceInfaim/mediafond/issues/28), [#29](https://github.com/StanceInfaim/mediafond/issues/29), [#32](https://github.com/StanceInfaim/mediafond/issues/32) |
+
+Владелец риска R08 Илья Мартьянов сверяет записи с исполнителями. Каждый участник указывает в исходной задаче дату, фактически затраченное время, результат и ссылку на него. Если время восстановить нельзя, отметьте пробел. На ближайшей сверке обновите эту таблицу.
